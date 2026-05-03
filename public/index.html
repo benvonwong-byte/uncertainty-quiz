@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uncertainty Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+  <!-- State 1: Intro -->
+  <div id="state-intro" class="state active">
+    <div class="intro-inner">
+      <p class="intro-copy">Most people are certain about the wrong things.</p>
+      <button id="btn-begin" class="btn-primary">Begin</button>
+    </div>
+  </div>
+
+  <!-- State 2: Quiz -->
+  <div id="state-quiz" class="state">
+    <div class="quiz-inner">
+      <p id="quiz-question" class="question-text"></p>
+      <textarea id="quiz-answer" placeholder="Write here..." rows="6"></textarea>
+      <button id="btn-next" class="btn-primary" disabled>Next</button>
+    </div>
+  </div>
+
+  <!-- State 3: Loading -->
+  <div id="state-loading" class="state">
+    <div class="loading-inner">
+      <p class="loading-copy">reading the shape of your uncertainty<span class="ellipsis">...</span></p>
+    </div>
+  </div>
+
+  <!-- State 4: Output -->
+  <div id="state-output" class="state">
+    <div class="output-inner">
+      <div class="output-left">
+        <div id="radial-graph"></div>
+        <p id="profile-line" class="profile-line"></p>
+        <button id="btn-share" class="btn-secondary">Share this</button>
+      </div>
+      <div class="output-right">
+        <section class="result-section">
+          <h3>Your blind spots</h3>
+          <div id="blind-spots"></div>
+        </section>
+        <section class="result-section">
+          <h3>Questions to sit with</h3>
+          <div id="deepening-questions"></div>
+        </section>
+        <section class="result-section">
+          <h3>Thinkers to seek</h3>
+          <div id="thinkers"></div>
+        </section>
+        <section class="result-section">
+          <h3>Things to do</h3>
+          <div id="actions"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden share card for html2canvas -->
+  <div id="share-card">
+    <div id="share-graph"></div>
+    <p id="share-profile-line"></p>
+    <p class="share-footer">uncertaintyquiz.com</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

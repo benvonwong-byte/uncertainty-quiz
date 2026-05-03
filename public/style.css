@@ -1,0 +1,203 @@
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #1a1a1a;
+  --cream: #f5f0e8;
+  --blind-spot: #c45c3b;
+  --accent: #4a6fa5;
+  --muted: #888;
+  --font-body: 'Georgia', serif;
+  --font-mono: 'Courier New', monospace;
+}
+
+html, body {
+  height: 100%;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* ── States ── */
+.state { display: none; min-height: 100vh; }
+.state.active { display: flex; align-items: center; justify-content: center; }
+
+/* ── Intro ── */
+.intro-inner {
+  text-align: center;
+  max-width: 480px;
+  padding: 2rem;
+}
+.intro-copy {
+  font-size: 2rem;
+  line-height: 1.3;
+  margin-bottom: 3rem;
+  font-style: italic;
+}
+
+/* ── Quiz ── */
+.quiz-inner {
+  max-width: 640px;
+  width: 100%;
+  padding: 3rem 2rem;
+}
+.question-text {
+  font-size: 1.5rem;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  resize: none;
+  outline: none;
+  padding: 0.5rem 0;
+  margin-bottom: 2rem;
+}
+
+/* ── Buttons ── */
+.btn-primary, .btn-secondary {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  padding: 0.75rem 2rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.btn-primary:hover, .btn-secondary:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+.btn-primary:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.btn-primary:disabled:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+/* ── Loading ── */
+.loading-inner { text-align: center; }
+.loading-copy {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+/* ── Output ── */
+.output-inner {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 4rem;
+  max-width: 1100px;
+  width: 100%;
+  padding: 4rem 2rem;
+  align-items: start;
+}
+.output-left { position: sticky; top: 4rem; }
+.output-right { padding-bottom: 4rem; }
+
+#radial-graph svg { width: 100%; height: auto; }
+
+.profile-line {
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.4;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.result-section { margin-bottom: 3rem; }
+.result-section h3 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.blind-spot-card {
+  border-left: 3px solid var(--blind-spot);
+  padding-left: 1rem;
+  margin-bottom: 1.5rem;
+}
+.blind-spot-card .plain { font-size: 1rem; line-height: 1.6; margin-bottom: 0.5rem; }
+.blind-spot-card .source {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.deepening-q {
+  font-size: 1rem;
+  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: 1rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--muted);
+}
+
+.thinker-card { margin-bottom: 1.5rem; }
+.thinker-card .name { font-weight: bold; margin-bottom: 0.25rem; }
+.thinker-card .why { font-size: 0.95rem; line-height: 1.5; color: #444; }
+
+.action-item {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+  padding-left: 1rem;
+}
+.action-item::before { content: "→ "; color: var(--muted); }
+
+/* ── Share card (hidden, used for html2canvas) ── */
+#share-card {
+  position: fixed;
+  top: -9999px;
+  left: 0;
+  width: 600px;
+  background: var(--cream);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+#share-card #share-graph svg { width: 280px; height: 280px; }
+#share-profile-line {
+  font-style: italic;
+  font-size: 1.1rem;
+  text-align: center;
+  max-width: 400px;
+  font-family: Georgia, serif;
+  line-height: 1.4;
+}
+.share-footer {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ── Responsive ── */
+@media (max-width: 800px) {
+  .output-inner {
+    grid-template-columns: 1fr;
+  }
+  .output-left { position: static; }
+  .intro-copy { font-size: 1.4rem; }
+  .question-text { font-size: 1.2rem; }
+}
