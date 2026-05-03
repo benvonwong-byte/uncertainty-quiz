@@ -1,0 +1,25 @@
+{
+  "name": "uncertainty-quiz",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.92.0"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.5",
+    "wrangler": "^4.87.0"
+  }
+}
