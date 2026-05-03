@@ -154,13 +154,14 @@ async function handleSynthesize(request, env) {
   try {
     const response = await client.messages.create({
       model: 'claude-sonnet-4-6',
-      max_tokens: 2048,
+      max_tokens: 4096,
       system: buildSystemPrompt(kbText),
       messages: [{ role: 'user', content: userMessage }]
     })
 
-    const text = response.content[0].text.trim()
-    result = JSON.parse(text)
+    const raw = response.content[0].text.trim()
+    const cleaned = raw.replace(/^```(?:json)?\n?/, '').replace(/\n?```$/, '')
+    result = JSON.parse(cleaned)
   } catch (err) {
     console.error('Synthesis error:', err.message)
     return jsonResponse({ error: 'Synthesis failed. Please try again.' }, 500)
@@ -169,6 +170,17 @@ async function handleSynthesize(request, env) {
   // Validate expected fields are present
   if (!result.axes || !result.blind_spots || !result.profile_line) {
     return jsonResponse({ error: 'Incomplete synthesis response' }, 500)
+  }
+
+  const missingAxes = AXES.filter(a => typeof result.axes[a] !== 'number')
+  if (missingAxes.length > 0) {
+    return jsonResponse({ error: 'Incomplete synthesis response' }, 500)
+  }
+
+  if (!Array.isArray(result.blind_spots) || result.blind_spots.length !== 2) {
+    result.blind_spots = AXES
+      .sort((a, b) => result.axes[a] - result.axes[b])
+      .slice(0, 2)
   }
 
   return jsonResponse(result)
