@@ -7,6 +7,15 @@ const QUESTIONS = [
   "What do you most want to understand — but suspect would change you if you did?"
 ]
 
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 const state = {
   currentQuestion: 0,
   answers: []
@@ -60,7 +69,10 @@ async function submitAnswers() {
     renderOutput(data)
     showState('output')
   } catch (err) {
-    alert('Something went wrong. Please try again.')
+    const errEl = document.getElementById('error-msg')
+    errEl.textContent = 'Something went wrong. Please try again.'
+    errEl.style.display = 'block'
+    setTimeout(() => { errEl.style.display = 'none' }, 5000)
     showState('intro')
     state.currentQuestion = 0
     state.answers = []
@@ -83,30 +95,30 @@ function renderOutput(data) {
 function renderBlindSpots(references) {
   document.getElementById('blind-spots').innerHTML = references.map(ref => `
     <div class="blind-spot-card">
-      <p class="plain">${ref.plain}</p>
-      <p class="source">${ref.source}</p>
+      <p class="plain">${escapeHtml(ref.plain)}</p>
+      <p class="source">${escapeHtml(ref.source)}</p>
     </div>
   `).join('')
 }
 
 function renderDeepeningQuestions(questions) {
   document.getElementById('deepening-questions').innerHTML = questions.map(q =>
-    `<p class="deepening-q">${q}</p>`
+    `<p class="deepening-q">${escapeHtml(q)}</p>`
   ).join('')
 }
 
 function renderThinkers(thinkers) {
   document.getElementById('thinkers').innerHTML = thinkers.map(t => `
     <div class="thinker-card">
-      <p class="name">${t.name}</p>
-      <p class="why">${t.why}</p>
+      <p class="name">${escapeHtml(t.name)}</p>
+      <p class="why">${escapeHtml(t.why)}</p>
     </div>
   `).join('')
 }
 
 function renderActions(actions) {
   document.getElementById('actions').innerHTML = actions.map(a =>
-    `<p class="action-item">${a}</p>`
+    `<p class="action-item">${escapeHtml(a)}</p>`
   ).join('')
 }
 
